@@ -21,13 +21,19 @@ namespace cinemaTickets.Data.Services
             _db.SaveChanges();
         }
 
-        public async Task Delete(int Id)
-        {
-            var producer = await _db.Actors.FirstOrDefaultAsync(n => n.Id == Id);
-            _db.Actors.Remove(producer);
-            await _db.SaveChangesAsync();
-        }
+       public async Task Delete(int Id)
+{
+    var producer = await _db.Producers
+        .FirstOrDefaultAsync(p => p.Id == Id);
 
+    if (producer == null)
+    {
+        return;
+    }
+
+    _db.Producers.Remove(producer);
+    await _db.SaveChangesAsync();
+}
 
 
         public async Task<Producer> GetById(int id)
