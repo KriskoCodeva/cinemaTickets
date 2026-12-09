@@ -35,3 +35,5 @@ app.MapControllerRoute(
 ApplicationDbInitializer.Seed(app);
 
 app.Run();
+
+public partial class Program { }
