@@ -19,3 +19,5 @@ dotnet run --project src/CinemaTickets/cinemaTickets.csproj
 - [Одит](docs/audit.md) и [проверки при upgrade](docs/upgrade-net10.md).
 
 Критичните дефекти са документирани и предстои да бъдат покрити с регресионни тестове и поправени в отделни PR.
+
+
