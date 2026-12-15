@@ -43,9 +43,14 @@ namespace cinemaTickets.Controllers
         public async Task<IActionResult> Details(int id)
         {
             var movieDetail = await _service.GetById(id);
+
+            if (movieDetail == null)
+            {
+                return NotFound();
+            }
+
             return View(movieDetail);
         }
-
         //GET: Movies/Create
        
 
