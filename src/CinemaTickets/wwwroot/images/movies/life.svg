@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420">
+  <rect width="300" height="420" fill="#14233c"/>
+  <circle cx="150" cy="180" r="90" fill="#2f7f79"/>
+  <path d="M66 148a90 90 0 0 1 168 0c-40 26-128 26-168 0z" fill="#8ed1b2"/>
+  <ellipse cx="150" cy="180" rx="132" ry="28" fill="none" stroke="#f2c14e" stroke-width="5"/>
+  <text x="150" y="386" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="40" fill="#ffffff">Life</text>
+</svg>

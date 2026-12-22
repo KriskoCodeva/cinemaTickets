@@ -1,71 +1,77 @@
-﻿@model IEnumerable<Movie>
+@model IEnumerable<Movie>
 
 @{
-    ViewData["Title"] = "List of movies";
+    ViewData["Title"] = "Movies";
+    var search = ViewData["Search"] as string;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Movies</h1>
+    @if (User.IsInRole(AdminSeeder.AdminRole))
+    {
+        <a class="btn btn-success" asp-action="Create">Create new record</a>
+    }
+</div>
+
+@if (!string.IsNullOrWhiteSpace(search))
+{
+    <p>Results for "@search". <a asp-action="Index">Show All</a></p>
+}
+
+@if (!Model.Any())
+{
+    <p>No movies found.</p>
 }
 
 <div class="row">
     @foreach (var item in Model)
     {
-        <div class="col-md-4 col-xs-6 border-primary mb-3">
-            <div class="card mb-3" style="max-width: 540px;">
-                <div class="row g-0">
-                    <div class="col-md-12">
-                        <div class="card-header text-white bg-info">
-                            <p class="card-text">
-                                <h5 class="card-title">
-                                    @item.Name
-                                    <a class="text-white float-right" asp-action="Edit" asp-route-id="@item.Id"><i class="bi bi-pencil-square"></i></a>
-                                </h5>
-                            </p>
-                        </div>
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header text-white bg-dark">
+                    <h2 class="h5 mb-0">
+                        @item.Name
+                        @if (User.IsInRole(AdminSeeder.AdminRole))
+                        {
+                            <a class="text-white float-end" asp-action="Edit" asp-route-id="@item.Id" title="Edit"><i class="bi bi-pencil-square"></i></a>
+                        }
+                    </h2>
+                </div>
+                <div class="row g-0 flex-grow-1">
+                    <div class="col-5">
+                        <img src="@item.ImageURL" class="img-fluid" alt="@item.Name" />
                     </div>
-                    <div class="col-md-6">
-                        <img src="@item.ImageURL" width="100%" alt="@item.Name">
-                    </div>
-                    <div class="col-md-6">
+                    <div class="col-7">
                         <div class="card-body">
-                            <p class="card-text">@item.Description</p>
-                            <p class="card-text"><b>Cinema: </b>@item.Cinema.Name</p>
-                            <p class="card-text"><b>Category: </b>@item.MovieCategory</p>
-                            <p class="card-text"><b>Start Date: </b>@item.StartDate.ToString("dd MMM yy")</p>
-                            <p class="card-text"><b>End Date: </b>@item.EndDate.ToString("dd MMM yy")</p>
-                            <p class="card-text ">
-                                <b>Status: </b>
-                                @if (DateTime.Now >= item.StartDate && DateTime.Now <= item.EndDate)
-                                {
-                                    <span class="badge bg-success text-white">AVAILABLE</span>
-                                }
-                                else if (DateTime.Now > item.EndDate)
-                                {
-                                    <span class="badge bg-danger text-white">EXPIRED</span>
-                                }
-                                else
-                                {
-                                    <span class="badge bg-primary text-white">UPCOMING</span>
-                                }
-                            </p>
-
+                            <p>@item.Description</p>
+                            <p class="mb-1"><b>Cinema: </b>@item.Cinema?.Name</p>
+                            <p class="mb-1"><b>Category: </b>@item.MovieCategory</p>
+                            <p class="mb-1"><b>Price: </b>@item.Price.ToString("0.00")</p>
+                            <p class="mb-1"><b>Dates: </b>@item.StartDate.ToString("dd MMM yy") - @item.EndDate.ToString("dd MMM yy")</p>
+                            @* The end date is the last day, so the movie is still available on it. *@
+                            @if (DateTime.Today > item.EndDate.Date)
+                            {
+                                <span class="badge bg-danger">EXPIRED</span>
+                            }
+                            else if (DateTime.Today < item.StartDate.Date)
+                            {
+                                <span class="badge bg-primary">UPCOMING</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">AVAILABLE</span>
+                            }
                         </div>
                     </div>
-                    <div class="col-md-12">
-                        <div class="card-footer ">
-                            <p class="card-text">
-                                <a class="btn btn-outline-primary float-right" asp-action="Details" asp-route-id="@item.Id">
-                                    <i class="bi bi-eye-fill"></i> Show Details
-                                </a>
-                                <a class="btn btn-success text-white @((DateTime.Now > item.EndDate) ? "disabled" : "")"
-                                   asp-controller="Orders"
-                                   asp-action="AddItemToShoppingCart"
-                                   asp-route-id="@item.Id">
-                                    
-                                </a>
-                            </p>
-                        </div>
-                    </div>
+                </div>
+                <div class="card-footer">
+                    @if (User.IsInRole(AdminSeeder.AdminRole))
+                    {
+                        <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.Id"><i class="bi bi-trash"></i> Delete</a>
+                    }
+                    <a class="btn btn-sm btn-outline-primary float-end" asp-action="Details" asp-route-id="@item.Id"><i class="bi bi-eye-fill"></i> Show Details</a>
                 </div>
             </div>
         </div>
     }
 </div>
-

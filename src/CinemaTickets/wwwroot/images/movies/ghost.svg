@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420">
+  <rect width="300" height="420" fill="#2a2140"/>
+  <circle cx="214" cy="92" r="38" fill="#e9e4f5"/>
+  <path d="M60 300c0-60 20-120 90-120s90 60 90 120c-20 20-40-8-60 8s-40-8-60 0-40 12-60-8z" fill="#8f7fc4"/>
+  <text x="150" y="386" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="40" fill="#ffffff">Ghost</text>
+</svg>

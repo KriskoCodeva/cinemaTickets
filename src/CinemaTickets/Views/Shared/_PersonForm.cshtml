@@ -1,0 +1,23 @@
+@model PersonFormModel
+
+@* The fields shared by the actor and producer forms. *@
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="mb-3 text-center">
+    <img data-preview-for="ProfilePictureURL" class="rounded-circle" style="max-width: 150px" alt="" />
+</div>
+<div class="mb-3">
+    <label asp-for="ProfilePictureURL" class="form-label"></label>
+    <input asp-for="ProfilePictureURL" class="form-control" placeholder="/images/person.svg" />
+    <span asp-validation-for="ProfilePictureURL" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="FullName" class="form-label"></label>
+    <input asp-for="FullName" class="form-control" />
+    <span asp-validation-for="FullName" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Bio" class="form-label"></label>
+    <textarea asp-for="Bio" class="form-control" rows="4"></textarea>
+    <span asp-validation-for="Bio" class="text-danger"></span>
+</div>

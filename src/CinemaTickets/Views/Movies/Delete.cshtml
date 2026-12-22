@@ -1,0 +1,19 @@
+@model Movie
+
+@{
+    ViewData["Title"] = "Delete movie";
+}
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <h1>Delete @Model.Name?</h1>
+
+        <img class="mb-3" src="@Model.ImageURL" alt="@Model.Name" style="max-width: 150px" />
+        <p>@Model.Description</p>
+
+        <form asp-action="Delete" asp-route-id="@Model.Id">
+            <input type="submit" value="Confirm" class="btn btn-danger float-end" />
+            <a class="btn btn-outline-secondary" asp-action="Index">Show All</a>
+        </form>
+    </div>
+</div>
