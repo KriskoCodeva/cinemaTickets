@@ -35,6 +35,9 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// Our own page for 404 and the other error codes.
+app.UseStatusCodePagesWithReExecute("/Home/StatusPage", "?code={0}");
+
 // Always use a dot in prices (39.50), also on a computer with Bulgarian settings.
 app.UseRequestLocalization("en-US");
 

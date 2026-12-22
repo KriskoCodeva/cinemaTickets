@@ -33,15 +33,17 @@ namespace CinemaTickets.Tests
         }
 
         [Theory]
+        [InlineData("/No/Such/Page")]
         [InlineData("/Movies/Details/999")]
         [InlineData("/Actors/Details/999")]
         [InlineData("/Producers/Details/999")]
         [InlineData("/Cinemas/Details/999")]
-        public async Task MissingRecord_Returns404(string url)
+        public async Task MissingPageOrRecord_Returns404WithOurPage(string url)
         {
             var response = await _client.GetAsync(url);
 
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+            Assert.Contains("Page not found", await response.Content.ReadAsStringAsync());
         }
 
         [Theory]

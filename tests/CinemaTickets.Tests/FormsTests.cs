@@ -1,7 +1,7 @@
-using System.Net;
 using cinemaTickets.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using System.Net;
 
 namespace CinemaTickets.Tests
 {

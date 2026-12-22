@@ -1,4 +1,5 @@
-﻿using cinemaTickets.Models;
+using cinemaTickets.Models;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
@@ -23,10 +24,28 @@ namespace cinemaTickets.Controllers
             return View();
         }
 
+        // Shown when the application throws an exception.
+        [IgnoreAntiforgeryToken]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            return ErrorPage();
+        }
+
+        // Shown for answers without a page of their own: 404, 400 and so on.
+        [IgnoreAntiforgeryToken]
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult StatusPage(int code)
+        {
+            var original = HttpContext.Features.Get<IStatusCodeReExecuteFeature>();
+            _logger.LogWarning("Status {Code} for {Path}", code, original?.OriginalPath);
+
+            return code == StatusCodes.Status404NotFound ? View("NotFound") : ErrorPage();
+        }
+
+        private ViewResult ErrorPage()
+        {
+            return View("Error", new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
     }
 }

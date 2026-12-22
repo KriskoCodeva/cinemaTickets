@@ -1,5 +1,5 @@
-using System.ComponentModel.DataAnnotations;
 using cinemaTickets.Models.Forms;
+using System.ComponentModel.DataAnnotations;
 
 namespace CinemaTickets.Tests
 {
