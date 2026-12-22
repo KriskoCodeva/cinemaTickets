@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420">
+  <rect width="300" height="420" fill="#5b8db8"/>
+  <path d="M0 300l90-150 60 90 50-70 100 130z" fill="#dcebf5"/>
+  <circle cx="226" cy="84" r="32" fill="#ffffff"/>
+  <rect y="298" width="300" height="122" fill="#2d5577"/>
+  <text x="150" y="386" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="36" fill="#ffffff">Cold Soles</text>
+</svg>

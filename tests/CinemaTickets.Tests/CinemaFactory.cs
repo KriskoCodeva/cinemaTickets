@@ -17,6 +17,15 @@ namespace CinemaTickets.Tests
         public CinemaFactory()
         {
             _connection.Open();
+
+            // Create the tables and the example data before the application starts.
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>().UseSqlite(_connection).Options;
+            using (var db = new ApplicationDbContext(options))
+            {
+                db.Database.EnsureCreated();
+                DbSeeder.SeedAsync(db).GetAwaiter().GetResult();
+            }
+
             ClientOptions.BaseAddress = new Uri("https://localhost");
             ClientOptions.AllowAutoRedirect = false;
         }

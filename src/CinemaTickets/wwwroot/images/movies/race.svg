@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420">
+  <rect width="300" height="420" fill="#b23a34"/>
+  <path d="M110 0h80l90 300H20z" fill="#2c2c30"/>
+  <g fill="#ffffff"><path d="M146 20h8l2 50h-12z"/><path d="M143 110h14l3 60h-20z"/><path d="M139 210h22l4 70h-30z"/></g>
+  <text x="150" y="386" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="40" fill="#ffffff">Race</text>
+</svg>

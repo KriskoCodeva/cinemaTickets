@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace cinemaTickets.Data
 {
-    public class ApplicationDbContext : IdentityDbContext
+    public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
 
@@ -17,6 +17,8 @@ namespace cinemaTickets.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Movie>().Property(m => m.Price).HasPrecision(10, 2);
 
             // The table keeps its old name, so the existing migration stays valid.
             modelBuilder.Entity<ActorMovie>().ToTable("Actors_Movies");

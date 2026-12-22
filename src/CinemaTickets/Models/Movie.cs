@@ -11,7 +11,7 @@ namespace cinemaTickets.Models
 
         public string Name { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
-        public double Price { get; set; }
+        public decimal Price { get; set; }
         public string ImageURL { get; set; } = string.Empty;
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
