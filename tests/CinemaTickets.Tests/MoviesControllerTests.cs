@@ -10,10 +10,19 @@ namespace CinemaTickets.Tests
     {
         private readonly Mock<IMoviesService> _service = new();
 
+        private MoviesController CreateController()
+        {
+            return new MoviesController(
+                _service.Object,
+                Mock.Of<IEntityService<Cinema>>(),
+                Mock.Of<IEntityService<Producer>>(),
+                Mock.Of<IEntityService<Actor>>());
+        }
+
         [Fact]
         public async Task Details_ReturnsNotFound_WhenMovieDoesNotExist()
         {
-            var controller = new MoviesController(_service.Object);
+            var controller = CreateController();
 
             Assert.IsType<NotFoundResult>(await controller.Details(999, default));
         }
@@ -23,7 +32,7 @@ namespace CinemaTickets.Tests
         {
             var movie = new Movie { Id = 1, Name = "Avatar" };
             _service.Setup(s => s.GetByIdAsync(1, default)).ReturnsAsync(movie);
-            var controller = new MoviesController(_service.Object);
+            var controller = CreateController();
 
             var view = Assert.IsType<ViewResult>(await controller.Details(1, default));
 

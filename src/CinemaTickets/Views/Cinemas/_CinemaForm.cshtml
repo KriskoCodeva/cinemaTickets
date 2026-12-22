@@ -1,0 +1,22 @@
+@model CinemaFormModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="mb-3 text-center">
+    <img data-preview-for="Logo" class="rounded-circle" style="max-width: 150px" alt="" />
+</div>
+<div class="mb-3">
+    <label asp-for="Logo" class="form-label"></label>
+    <input asp-for="Logo" class="form-control" placeholder="/images/cinema.svg" />
+    <span asp-validation-for="Logo" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>

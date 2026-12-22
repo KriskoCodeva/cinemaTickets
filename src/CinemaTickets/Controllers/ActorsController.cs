@@ -1,5 +1,6 @@
 using cinemaTickets.Data.Services;
 using cinemaTickets.Models;
+using cinemaTickets.Models.Forms;
 using Microsoft.AspNetCore.Mvc;
 
 namespace cinemaTickets.Controllers
@@ -26,17 +27,19 @@ namespace cinemaTickets.Controllers
 
         public IActionResult Create()
         {
-            return View();
+            return View(new PersonFormModel());
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create([Bind("FullName,ProfilePictureURL,Bio")] Actor actor, CancellationToken cancellationToken)
+        public async Task<IActionResult> Create(PersonFormModel form, CancellationToken cancellationToken)
         {
             if (!ModelState.IsValid)
             {
-                return View(actor);
+                return View(form);
             }
 
+            var actor = new Actor();
+            form.CopyTo(actor);
             await _service.AddAsync(actor, cancellationToken);
             return RedirectToAction(nameof(Index));
         }
@@ -44,22 +47,30 @@ namespace cinemaTickets.Controllers
         public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken)
         {
             var actor = await _service.GetByIdAsync(id, cancellationToken);
-            return actor == null ? NotFound() : View(actor);
+            return actor == null ? NotFound() : View(PersonFormModel.From(actor));
         }
 
         [HttpPost]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,FullName,ProfilePictureURL,Bio")] Actor actor, CancellationToken cancellationToken)
+        public async Task<IActionResult> Edit([FromRoute] int id, PersonFormModel form, CancellationToken cancellationToken)
         {
-            if (id != actor.Id)
+            // The id in the address and the id in the form must be the same record.
+            if (id != form.Id)
             {
                 return BadRequest();
             }
 
             if (!ModelState.IsValid)
             {
-                return View(actor);
+                return View(form);
             }
 
+            var actor = await _service.GetByIdAsync(id, cancellationToken);
+            if (actor == null)
+            {
+                return NotFound();
+            }
+
+            form.CopyTo(actor);
             await _service.UpdateAsync(actor, cancellationToken);
             return RedirectToAction(nameof(Index));
         }

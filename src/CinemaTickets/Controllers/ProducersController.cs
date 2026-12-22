@@ -1,5 +1,6 @@
 using cinemaTickets.Data.Services;
 using cinemaTickets.Models;
+using cinemaTickets.Models.Forms;
 using Microsoft.AspNetCore.Mvc;
 
 namespace cinemaTickets.Controllers
@@ -26,17 +27,19 @@ namespace cinemaTickets.Controllers
 
         public IActionResult Create()
         {
-            return View();
+            return View(new PersonFormModel());
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create([Bind("FullName,ProfilePictureURL,Bio")] Producer producer, CancellationToken cancellationToken)
+        public async Task<IActionResult> Create(PersonFormModel form, CancellationToken cancellationToken)
         {
             if (!ModelState.IsValid)
             {
-                return View(producer);
+                return View(form);
             }
 
+            var producer = new Producer();
+            form.CopyTo(producer);
             await _service.AddAsync(producer, cancellationToken);
             return RedirectToAction(nameof(Index));
         }
@@ -44,22 +47,30 @@ namespace cinemaTickets.Controllers
         public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken)
         {
             var producer = await _service.GetByIdAsync(id, cancellationToken);
-            return producer == null ? NotFound() : View(producer);
+            return producer == null ? NotFound() : View(PersonFormModel.From(producer));
         }
 
         [HttpPost]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,FullName,ProfilePictureURL,Bio")] Producer producer, CancellationToken cancellationToken)
+        public async Task<IActionResult> Edit([FromRoute] int id, PersonFormModel form, CancellationToken cancellationToken)
         {
-            if (id != producer.Id)
+            // The id in the address and the id in the form must be the same record.
+            if (id != form.Id)
             {
                 return BadRequest();
             }
 
             if (!ModelState.IsValid)
             {
-                return View(producer);
+                return View(form);
             }
 
+            var producer = await _service.GetByIdAsync(id, cancellationToken);
+            if (producer == null)
+            {
+                return NotFound();
+            }
+
+            form.CopyTo(producer);
             await _service.UpdateAsync(producer, cancellationToken);
             return RedirectToAction(nameof(Index));
         }

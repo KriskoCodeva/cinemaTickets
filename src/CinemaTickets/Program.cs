@@ -1,11 +1,14 @@
 using cinemaTickets.Data;
 using cinemaTickets.Data.Services;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+// Every POST form must carry a valid antiforgery token (protection from CSRF).
+builder.Services.AddControllersWithViews(options =>
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddScoped(typeof(IEntityService<>), typeof(EntityService<>));
@@ -20,6 +23,9 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+
+// Always use a dot in prices (39.50), also on a computer with Bulgarian settings.
+app.UseRequestLocalization("en-US");
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
