@@ -1,6 +1,8 @@
+using cinemaTickets.Data;
 using cinemaTickets.Data.Services;
 using cinemaTickets.Models;
 using cinemaTickets.Models.Forms;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
@@ -42,12 +44,14 @@ namespace cinemaTickets.Controllers
             return movie == null ? NotFound() : View(movie);
         }
 
+        [Authorize(Roles = AdminSeeder.AdminRole)]
         public async Task<IActionResult> Create(CancellationToken cancellationToken)
         {
             await LoadListsAsync(cancellationToken);
             return View(new MovieFormModel());
         }
 
+        [Authorize(Roles = AdminSeeder.AdminRole)]
         [HttpPost]
         public async Task<IActionResult> Create(MovieFormModel form, CancellationToken cancellationToken)
         {
@@ -64,6 +68,7 @@ namespace cinemaTickets.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = AdminSeeder.AdminRole)]
         public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken)
         {
             var movie = await _service.GetByIdAsync(id, cancellationToken);
@@ -76,6 +81,7 @@ namespace cinemaTickets.Controllers
             return View(MovieFormModel.From(movie));
         }
 
+        [Authorize(Roles = AdminSeeder.AdminRole)]
         [HttpPost]
         public async Task<IActionResult> Edit([FromRoute] int id, MovieFormModel form, CancellationToken cancellationToken)
         {
@@ -103,12 +109,14 @@ namespace cinemaTickets.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = AdminSeeder.AdminRole)]
         public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
         {
             var movie = await _service.GetByIdAsync(id, cancellationToken);
             return movie == null ? NotFound() : View(movie);
         }
 
+        [Authorize(Roles = AdminSeeder.AdminRole)]
         [HttpPost, ActionName("Delete")]
         public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken cancellationToken)
         {

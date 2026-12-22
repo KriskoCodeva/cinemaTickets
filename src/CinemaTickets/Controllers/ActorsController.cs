@@ -1,6 +1,8 @@
+using cinemaTickets.Data;
 using cinemaTickets.Data.Services;
 using cinemaTickets.Models;
 using cinemaTickets.Models.Forms;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace cinemaTickets.Controllers
@@ -25,11 +27,13 @@ namespace cinemaTickets.Controllers
             return actor == null ? NotFound() : View(actor);
         }
 
+        [Authorize(Roles = AdminSeeder.AdminRole)]
         public IActionResult Create()
         {
             return View(new PersonFormModel());
         }
 
+        [Authorize(Roles = AdminSeeder.AdminRole)]
         [HttpPost]
         public async Task<IActionResult> Create(PersonFormModel form, CancellationToken cancellationToken)
         {
@@ -44,12 +48,14 @@ namespace cinemaTickets.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = AdminSeeder.AdminRole)]
         public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken)
         {
             var actor = await _service.GetByIdAsync(id, cancellationToken);
             return actor == null ? NotFound() : View(PersonFormModel.From(actor));
         }
 
+        [Authorize(Roles = AdminSeeder.AdminRole)]
         [HttpPost]
         public async Task<IActionResult> Edit([FromRoute] int id, PersonFormModel form, CancellationToken cancellationToken)
         {
@@ -75,12 +81,14 @@ namespace cinemaTickets.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = AdminSeeder.AdminRole)]
         public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
         {
             var actor = await _service.GetByIdAsync(id, cancellationToken);
             return actor == null ? NotFound() : View(actor);
         }
 
+        [Authorize(Roles = AdminSeeder.AdminRole)]
         [HttpPost, ActionName("Delete")]
         public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken cancellationToken)
         {

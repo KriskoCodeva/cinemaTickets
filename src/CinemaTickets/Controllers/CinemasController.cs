@@ -1,6 +1,8 @@
+using cinemaTickets.Data;
 using cinemaTickets.Data.Services;
 using cinemaTickets.Models;
 using cinemaTickets.Models.Forms;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace cinemaTickets.Controllers
@@ -25,11 +27,13 @@ namespace cinemaTickets.Controllers
             return cinema == null ? NotFound() : View(cinema);
         }
 
+        [Authorize(Roles = AdminSeeder.AdminRole)]
         public IActionResult Create()
         {
             return View(new CinemaFormModel());
         }
 
+        [Authorize(Roles = AdminSeeder.AdminRole)]
         [HttpPost]
         public async Task<IActionResult> Create(CinemaFormModel form, CancellationToken cancellationToken)
         {
@@ -44,12 +48,14 @@ namespace cinemaTickets.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = AdminSeeder.AdminRole)]
         public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken)
         {
             var cinema = await _service.GetByIdAsync(id, cancellationToken);
             return cinema == null ? NotFound() : View(CinemaFormModel.From(cinema));
         }
 
+        [Authorize(Roles = AdminSeeder.AdminRole)]
         [HttpPost]
         public async Task<IActionResult> Edit([FromRoute] int id, CinemaFormModel form, CancellationToken cancellationToken)
         {
@@ -75,12 +81,14 @@ namespace cinemaTickets.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = AdminSeeder.AdminRole)]
         public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
         {
             var cinema = await _service.GetByIdAsync(id, cancellationToken);
             return cinema == null ? NotFound() : View(cinema);
         }
 
+        [Authorize(Roles = AdminSeeder.AdminRole)]
         [HttpPost, ActionName("Delete")]
         public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken cancellationToken)
         {

@@ -11,7 +11,10 @@
         <img class="rounded-circle mb-3" src="@Model.Logo" alt="@Model.Name" style="max-width: 150px" />
         <p>@Model.Description</p>
 
-        <a class="btn btn-outline-primary float-end" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+        @if (User.IsInRole(AdminSeeder.AdminRole))
+        {
+            <a class="btn btn-outline-primary float-end" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+        }
         <a class="btn btn-outline-secondary" asp-action="Index">Show All</a>
     </div>
 </div>

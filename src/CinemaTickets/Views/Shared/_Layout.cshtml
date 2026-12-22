@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -40,6 +40,16 @@
                         <input name="searchString" type="text" class="form-control" placeholder="Search for a movie..." aria-label="Recipient's username" aria-describedby="button-addon2">
                         <button class="btn btn-outline-success my-2 my-sm-0" type="submit"><i class="bi bi-search"></i></button>
                     </form>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <form asp-controller="Account" asp-action="Logout" method="post">
+                            <button class="btn btn-outline-secondary" type="submit">Log out</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="btn btn-outline-secondary" asp-controller="Account" asp-action="Login">Log in</a>
+                    }
                 </div>
             </div>
         </nav>

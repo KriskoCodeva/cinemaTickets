@@ -1,5 +1,4 @@
 using System.Net;
-using System.Text.RegularExpressions;
 using cinemaTickets.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -7,16 +6,19 @@ using Microsoft.Extensions.DependencyInjection;
 namespace CinemaTickets.Tests
 {
     // Sends real forms to the running application.
-    public class FormsTests : IClassFixture<CinemaFactory>
+    public class FormsTests : IClassFixture<CinemaFactory>, IAsyncLifetime
     {
         private readonly CinemaFactory _factory;
-        private readonly HttpClient _client;
+        private HttpClient _client = null!;
 
         public FormsTests(CinemaFactory factory)
         {
             _factory = factory;
-            _client = factory.CreateClient();
         }
+
+        public async Task InitializeAsync() => _client = await _factory.CreateAdminClientAsync();
+
+        public Task DisposeAsync() => Task.CompletedTask;
 
         [Fact]
         public async Task Post_WithoutAntiforgeryToken_IsRejected()
@@ -29,7 +31,7 @@ namespace CinemaTickets.Tests
         [Fact]
         public async Task CreateMovie_SavesPriceAndActors()
         {
-            var response = await PostFormAsync("/Movies/Create", new()
+            var response = await _client.PostFormAsync("/Movies/Create", new()
             {
                 ["Name"] = "New movie",
                 ["Description"] = "Added by a test",
@@ -55,7 +57,7 @@ namespace CinemaTickets.Tests
         [Fact]
         public async Task CreateMovie_WithMissingCinema_ShowsTheFormAgain()
         {
-            var response = await PostFormAsync("/Movies/Create", new()
+            var response = await _client.PostFormAsync("/Movies/Create", new()
             {
                 ["Name"] = "Movie without cinema",
                 ["Description"] = "Added by a test",
@@ -75,7 +77,7 @@ namespace CinemaTickets.Tests
         [Fact]
         public async Task EditActor_WithDifferentIds_IsRejected()
         {
-            var response = await PostFormAsync("/Actors/Edit/1", new()
+            var response = await _client.PostFormAsync("/Actors/Edit/1", new()
             {
                 ["Id"] = "2",
                 ["FullName"] = "Changed",
@@ -84,16 +86,6 @@ namespace CinemaTickets.Tests
             });
 
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        }
-
-        // Opens the page, takes the hidden antiforgery token from it and sends the form.
-        private async Task<HttpResponseMessage> PostFormAsync(string url, Dictionary<string, string> fields)
-        {
-            var html = await _client.GetStringAsync(url);
-            var token = Regex.Match(html, "__RequestVerificationToken\" type=\"hidden\" value=\"([^\"]+)\"").Groups[1].Value;
-            fields["__RequestVerificationToken"] = token;
-
-            return await _client.PostAsync(url, new FormUrlEncodedContent(fields));
         }
     }
 }

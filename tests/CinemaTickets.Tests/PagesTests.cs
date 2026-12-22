@@ -4,10 +4,12 @@ namespace CinemaTickets.Tests
 {
     public class PagesTests : IClassFixture<CinemaFactory>
     {
+        private readonly CinemaFactory _factory;
         private readonly HttpClient _client;
 
         public PagesTests(CinemaFactory factory)
         {
+            _factory = factory;
             _client = factory.CreateClient();
         }
 
@@ -16,24 +18,13 @@ namespace CinemaTickets.Tests
         [InlineData("/Movies")]
         [InlineData("/Movies/Details/1")]
         [InlineData("/Movies/Filter?searchString=Shaw")]
-        [InlineData("/Movies/Create")]
-        [InlineData("/Movies/Edit/1")]
-        [InlineData("/Movies/Delete/1")]
         [InlineData("/Actors")]
         [InlineData("/Actors/Details/1")]
-        [InlineData("/Actors/Create")]
-        [InlineData("/Actors/Edit/1")]
-        [InlineData("/Actors/Delete/1")]
         [InlineData("/Producers")]
         [InlineData("/Producers/Details/1")]
-        [InlineData("/Producers/Create")]
-        [InlineData("/Producers/Edit/1")]
-        [InlineData("/Producers/Delete/1")]
         [InlineData("/Cinemas")]
         [InlineData("/Cinemas/Details/1")]
-        [InlineData("/Cinemas/Create")]
-        [InlineData("/Cinemas/Edit/1")]
-        [InlineData("/Cinemas/Delete/1")]
+        [InlineData("/Account/Login")]
         public async Task Page_Returns200(string url)
         {
             var response = await _client.GetAsync(url);
@@ -51,6 +42,43 @@ namespace CinemaTickets.Tests
             var response = await _client.GetAsync(url);
 
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        }
+
+        [Theory]
+        [InlineData("/Movies/Create")]
+        [InlineData("/Movies/Edit/1")]
+        [InlineData("/Movies/Delete/1")]
+        [InlineData("/Actors/Create")]
+        [InlineData("/Actors/Edit/1")]
+        [InlineData("/Actors/Delete/1")]
+        [InlineData("/Producers/Create")]
+        [InlineData("/Producers/Edit/1")]
+        [InlineData("/Producers/Delete/1")]
+        [InlineData("/Cinemas/Create")]
+        [InlineData("/Cinemas/Edit/1")]
+        [InlineData("/Cinemas/Delete/1")]
+        public async Task AdminPage_NeedsLogin(string url)
+        {
+            var guestResponse = await _client.GetAsync(url);
+            Assert.Equal(HttpStatusCode.Redirect, guestResponse.StatusCode);
+            Assert.StartsWith("/Account/Login", guestResponse.Headers.Location?.PathAndQuery);
+
+            var admin = await _factory.CreateAdminClientAsync();
+            var adminResponse = await admin.GetAsync(url);
+            Assert.Equal(HttpStatusCode.OK, adminResponse.StatusCode);
+        }
+
+        [Fact]
+        public async Task Login_WithWrongPassword_IsRejected()
+        {
+            var response = await _client.PostFormAsync("/Account/Login", new()
+            {
+                ["Email"] = "nobody@example.com",
+                ["Password"] = "wrong"
+            });
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Contains("Wrong email or password", await response.Content.ReadAsStringAsync());
         }
     }
 }

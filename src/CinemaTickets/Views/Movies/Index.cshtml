@@ -7,7 +7,10 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1>Movies</h1>
-    <a class="btn btn-success" asp-action="Create">Create new record</a>
+    @if (User.IsInRole(AdminSeeder.AdminRole))
+    {
+        <a class="btn btn-success" asp-action="Create">Create new record</a>
+    }
 </div>
 
 @if (!string.IsNullOrWhiteSpace(search))
@@ -28,7 +31,10 @@
                 <div class="card-header text-white bg-dark">
                     <h2 class="h5 mb-0">
                         @item.Name
-                        <a class="text-white float-end" asp-action="Edit" asp-route-id="@item.Id" title="Edit"><i class="bi bi-pencil-square"></i></a>
+                        @if (User.IsInRole(AdminSeeder.AdminRole))
+                        {
+                            <a class="text-white float-end" asp-action="Edit" asp-route-id="@item.Id" title="Edit"><i class="bi bi-pencil-square"></i></a>
+                        }
                     </h2>
                 </div>
                 <div class="row g-0 flex-grow-1">
@@ -59,7 +65,10 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.Id"><i class="bi bi-trash"></i> Delete</a>
+                    @if (User.IsInRole(AdminSeeder.AdminRole))
+                    {
+                        <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.Id"><i class="bi bi-trash"></i> Delete</a>
+                    }
                     <a class="btn btn-sm btn-outline-primary float-end" asp-action="Details" asp-route-id="@item.Id"><i class="bi bi-eye-fill"></i> Show Details</a>
                 </div>
             </div>
