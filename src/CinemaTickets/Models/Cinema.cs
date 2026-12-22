@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace cinemaTickets.Models
 {
@@ -9,16 +9,17 @@ namespace cinemaTickets.Models
 
         [Display(Name = "Cinema Logo")]
         [Required(ErrorMessage = "Cinema logo is required")]
-        public string? Logo { get; set; }
+        public string Logo { get; set; } = string.Empty;
 
         [Display(Name = "Cinema Name")]
         [Required(ErrorMessage = "Cinema name is required")]
-        public string? Name { get; set; }
+        public string Name { get; set; } = string.Empty;
 
         [Display(Name = "Description")]
         [Required(ErrorMessage = "Cinema description is required")]
-        public string? Description { get; set; }
+        public string Description { get; set; } = string.Empty;
+
         //Relationships
-        public List<Movie>? Movies { get; set; }
+        public List<Movie> Movies { get; set; } = new();
     }
 }

@@ -1,4 +1,4 @@
-﻿using cinemaTickets.Models;
+using cinemaTickets.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace cinemaTickets.Data.Services
@@ -6,41 +6,46 @@ namespace cinemaTickets.Data.Services
     public class ActorsService : IActorsService
     {
         private readonly ApplicationDbContext _db;
+
         public ActorsService(ApplicationDbContext db)
         {
             _db = db;
         }
-        public async Task<IEnumerable<Actor>> GetAll()
+
+        public async Task<List<Actor>> GetAllAsync(CancellationToken cancellationToken = default)
         {
-            var allActors = await _db.Actors.ToListAsync();
-            return allActors;
+            return await _db.Actors.ToListAsync(cancellationToken);
         }
-        public void Add(Actor actor)
+
+        public async Task<Actor?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+        {
+            return await _db.Actors.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+        }
+
+        public async Task AddAsync(Actor actor, CancellationToken cancellationToken = default)
         {
             _db.Actors.Add(actor);
-            _db.SaveChanges();
+            await _db.SaveChangesAsync(cancellationToken);
         }
 
-        public async Task Delete(int Id)
+        public async Task UpdateAsync(Actor actor, CancellationToken cancellationToken = default)
         {
-            var actor=await _db.Actors.FirstOrDefaultAsync(n => n.Id==Id);
+            _db.Actors.Update(actor);
+            await _db.SaveChangesAsync(cancellationToken);
+        }
+
+        // Returns false when there is no record with this id.
+        public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
+        {
+            var actor = await _db.Actors.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+            if (actor == null)
+            {
+                return false;
+            }
+
             _db.Actors.Remove(actor);
-            await _db.SaveChangesAsync();
-        }
-
-       
-
-        public async Task <Actor> GetById(int id)
-        {
-            var actor=await _db.Actors.FirstOrDefaultAsync(x => x.Id == id);
-            return actor;
-        }
-
-        public async Task<Actor> Update(int Id, Actor newActor)
-        {
-            _db.Actors.Update(newActor);
-            _db.SaveChangesAsync();
-            return newActor;
+            await _db.SaveChangesAsync(cancellationToken);
+            return true;
         }
     }
 }

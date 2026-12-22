@@ -1,13 +1,11 @@
-﻿using cinemaTickets.Models;
+using cinemaTickets.Models;
 
 namespace cinemaTickets.Data.Services
 {
     public interface IMoviesService
     {
-        Task<IEnumerable<Movie>> GetAll();
-        Task<Movie> GetById(int id);
-        void Add(Movie movie);
-        Task<Movie> Update(int Id, Movie newMovie);
-        Task Delete(int Id);
+        // Returns all movies, or only the ones whose name or description contains the search text.
+        Task<List<Movie>> GetAllAsync(string? search = null, CancellationToken cancellationToken = default);
+        Task<Movie?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
     }
 }

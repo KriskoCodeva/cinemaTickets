@@ -1,4 +1,4 @@
-﻿using cinemaTickets.Data.Enums;
+using cinemaTickets.Data.Enums;
 using cinemaTickets.Models;
 using System;
 
@@ -10,7 +10,7 @@ namespace cinemaTickets.Data
         {
             using (var serviceScope = applicationBuilder.ApplicationServices.CreateScope())
             {
-                var db = serviceScope.ServiceProvider.GetService<ApplicationDbContext>();
+                var db = serviceScope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
                 db.Database.EnsureCreated();
 

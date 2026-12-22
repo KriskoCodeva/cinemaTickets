@@ -1,46 +1,51 @@
-﻿using cinemaTickets.Models;
+using cinemaTickets.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace cinemaTickets.Data.Services
 {
-    public class CinemasService:ICinemasService
+    public class CinemasService : ICinemasService
     {
         private readonly ApplicationDbContext _db;
+
         public CinemasService(ApplicationDbContext db)
         {
             _db = db;
         }
-        public async Task<IEnumerable<Cinema>> GetAll()
+
+        public async Task<List<Cinema>> GetAllAsync(CancellationToken cancellationToken = default)
         {
-            var allCinemas = await _db.Cinemas.ToListAsync();
-            return allCinemas;
+            return await _db.Cinemas.ToListAsync(cancellationToken);
         }
-        public void Add(Cinema cinema)
+
+        public async Task<Cinema?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+        {
+            return await _db.Cinemas.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+        }
+
+        public async Task AddAsync(Cinema cinema, CancellationToken cancellationToken = default)
         {
             _db.Cinemas.Add(cinema);
-            _db.SaveChanges();
+            await _db.SaveChangesAsync(cancellationToken);
         }
 
-        public async Task Delete(int Id)
+        public async Task UpdateAsync(Cinema cinema, CancellationToken cancellationToken = default)
         {
-            var cinema = await _db.Cinemas.FirstOrDefaultAsync(n => n.Id == Id);
+            _db.Cinemas.Update(cinema);
+            await _db.SaveChangesAsync(cancellationToken);
+        }
+
+        // Returns false when there is no record with this id.
+        public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
+        {
+            var cinema = await _db.Cinemas.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+            if (cinema == null)
+            {
+                return false;
+            }
+
             _db.Cinemas.Remove(cinema);
-            await _db.SaveChangesAsync();
-        }
-
-
-
-        public async Task<Cinema> GetById(int id)
-        {
-            var cinema = await _db.Cinemas.FirstOrDefaultAsync(x => x.Id == id);
-            return cinema;
-        }
-
-        public async Task<Cinema> Update(int Id, Cinema newCinema)
-        {
-            _db.Cinemas.Update(newCinema);
-            _db.SaveChangesAsync();
-            return newCinema;
+            await _db.SaveChangesAsync(cancellationToken);
+            return true;
         }
     }
 }

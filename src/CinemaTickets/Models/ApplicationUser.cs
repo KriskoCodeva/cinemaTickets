@@ -1,11 +1,11 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations;
 
 namespace cinemaTickets.Models
 {
-    public class ApplicationUser:IdentityUser
+    public class ApplicationUser : IdentityUser
     {
         [Display(Name = "Full name")]
-        public string FullName { get; set; }
+        public string FullName { get; set; } = string.Empty;
     }
 }

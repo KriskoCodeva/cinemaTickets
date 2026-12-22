@@ -3,29 +3,31 @@ using cinemaTickets.Data.Services;
 using cinemaTickets.Models;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
-using Xunit;
 
 namespace CinemaTickets.Tests
 {
     public class MoviesControllerTests
     {
+        private readonly Mock<IMoviesService> _service = new();
+
         [Fact]
-        public async Task Details_ShouldReturnNotFound_WhenMovieDoesNotExist()
+        public async Task Details_ReturnsNotFound_WhenMovieDoesNotExist()
         {
-            // Arrange
-            var mockService = new Mock<IMoviesService>();
+            var controller = new MoviesController(_service.Object);
 
-            mockService
-                .Setup(s => s.GetById(It.IsAny<int>()))
-                .ReturnsAsync((Movie)null!);
+            Assert.IsType<NotFoundResult>(await controller.Details(999, default));
+        }
 
-            var controller = new MoviesController(mockService.Object);
+        [Fact]
+        public async Task Details_ReturnsViewWithMovie()
+        {
+            var movie = new Movie { Id = 1, Name = "Avatar" };
+            _service.Setup(s => s.GetByIdAsync(1, default)).ReturnsAsync(movie);
+            var controller = new MoviesController(_service.Object);
 
-            // Act
-            var result = await controller.Details(999);
+            var view = Assert.IsType<ViewResult>(await controller.Details(1, default));
 
-            // Assert
-            Assert.IsType<NotFoundResult>(result);
+            Assert.Same(movie, view.Model);
         }
     }
 }

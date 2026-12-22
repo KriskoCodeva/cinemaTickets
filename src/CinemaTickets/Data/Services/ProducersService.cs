@@ -1,52 +1,51 @@
-﻿using cinemaTickets.Models;
+using cinemaTickets.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace cinemaTickets.Data.Services
 {
-    public class ProducersService:IProducersService
+    public class ProducersService : IProducersService
     {
         private readonly ApplicationDbContext _db;
+
         public ProducersService(ApplicationDbContext db)
         {
             _db = db;
         }
-        public async Task<IEnumerable<Producer>> GetAll()
+
+        public async Task<List<Producer>> GetAllAsync(CancellationToken cancellationToken = default)
         {
-            var allProducers = await _db.Producers.ToListAsync();
-            return allProducers;
+            return await _db.Producers.ToListAsync(cancellationToken);
         }
-        public void Add(Producer producer)
+
+        public async Task<Producer?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+        {
+            return await _db.Producers.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+        }
+
+        public async Task AddAsync(Producer producer, CancellationToken cancellationToken = default)
         {
             _db.Producers.Add(producer);
-            _db.SaveChanges();
+            await _db.SaveChangesAsync(cancellationToken);
         }
 
-        public async Task Delete(int Id)
+        public async Task UpdateAsync(Producer producer, CancellationToken cancellationToken = default)
         {
-            var producer = await _db.Producers.FirstOrDefaultAsync(n => n.Id == Id);
+            _db.Producers.Update(producer);
+            await _db.SaveChangesAsync(cancellationToken);
+        }
 
-             if (producer == null)
+        // Returns false when there is no record with this id.
+        public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
+        {
+            var producer = await _db.Producers.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+            if (producer == null)
             {
-                return;
+                return false;
             }
 
             _db.Producers.Remove(producer);
-
-            await _db.SaveChangesAsync();
-        }
-
-
-        public async Task<Producer> GetById(int id)
-        {
-            var producer = await _db.Producers.FirstOrDefaultAsync(x => x.Id == id);
-            return producer;
-        }
-
-        public async Task<Producer> Update(int Id, Producer newProducer)
-        {
-            _db.Producers.Update(newProducer);
-            _db.SaveChangesAsync();
-            return newProducer;
+            await _db.SaveChangesAsync(cancellationToken);
+            return true;
         }
     }
 }
