@@ -211,99 +211,99 @@ namespace cinemaTickets.Data
                     db.SaveChanges();
                 }
                 //Actors & Movies
-                if (!db.Actors_Movies.Any())
+                if (!db.ActorsMovies.Any())
                 {
-                    db.Actors_Movies.AddRange(new List<Actor_Movie>()
+                    db.ActorsMovies.AddRange(new List<ActorMovie>()
                     {
-                        new Actor_Movie()
+                        new ActorMovie()
                         {
                             ActorId = 1,
                             MovieId = 1
                         },
-                        new Actor_Movie()
+                        new ActorMovie()
                         {
                             ActorId = 3,
                             MovieId = 1
                         },
 
-                         new Actor_Movie()
+                         new ActorMovie()
                         {
                             ActorId = 1,
                             MovieId = 2
                         },
-                         new Actor_Movie()
+                         new ActorMovie()
                         {
                             ActorId = 4,
                             MovieId = 2
                         },
 
-                        new Actor_Movie()
+                        new ActorMovie()
                         {
                             ActorId = 1,
                             MovieId = 3
                         },
-                        new Actor_Movie()
+                        new ActorMovie()
                         {
                             ActorId = 2,
                             MovieId = 3
                         },
-                        new Actor_Movie()
+                        new ActorMovie()
                         {
                             ActorId = 5,
                             MovieId = 3
                         },
 
 
-                        new Actor_Movie()
+                        new ActorMovie()
                         {
                             ActorId = 2,
                             MovieId = 4
                         },
-                        new Actor_Movie()
+                        new ActorMovie()
                         {
                             ActorId = 3,
                             MovieId = 4
                         },
-                        new Actor_Movie()
+                        new ActorMovie()
                         {
                             ActorId = 4,
                             MovieId = 4
                         },
 
 
-                        new Actor_Movie()
+                        new ActorMovie()
                         {
                             ActorId = 2,
                             MovieId = 5
                         },
-                        new Actor_Movie()
+                        new ActorMovie()
                         {
                             ActorId = 3,
                             MovieId = 5
                         },
-                        new Actor_Movie()
+                        new ActorMovie()
                         {
                             ActorId = 4,
                             MovieId = 5
                         },
-                        new Actor_Movie()
+                        new ActorMovie()
                         {
                             ActorId = 5,
                             MovieId = 5
                         },
 
 
-                        new Actor_Movie()
+                        new ActorMovie()
                         {
                             ActorId = 3,
                             MovieId = 6
                         },
-                        new Actor_Movie()
+                        new ActorMovie()
                         {
                             ActorId = 4,
                             MovieId = 6
                         },
-                        new Actor_Movie()
+                        new ActorMovie()
                         {
                             ActorId = 5,
                             MovieId = 6

@@ -8,7 +8,7 @@ namespace CinemaTickets.Tests
 {
     public class ActorsControllerTests
     {
-        private readonly Mock<IActorsService> _service = new();
+        private readonly Mock<IEntityService<Actor>> _service = new();
 
         [Fact]
         public async Task Details_ReturnsNotFound_WhenActorDoesNotExist()

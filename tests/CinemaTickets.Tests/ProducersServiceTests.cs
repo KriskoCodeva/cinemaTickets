@@ -1,10 +1,18 @@
+using cinemaTickets.Data;
 using cinemaTickets.Data.Services;
+using cinemaTickets.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace CinemaTickets.Tests
 {
     public class ProducersServiceTests
     {
+        private static EntityService<Producer> CreateService(ApplicationDbContext db)
+        {
+            return new EntityService<Producer>(db, NullLogger<EntityService<Producer>>.Instance);
+        }
+
         [Fact]
         public async Task Delete_RemovesProducer_ButKeepsActorWithSameId()
         {
@@ -22,7 +30,7 @@ namespace CinemaTickets.Tests
 
             using (var db = database.CreateContext())
             {
-                Assert.True(await new ProducersService(db).DeleteAsync(42));
+                Assert.True(await CreateService(db).DeleteAsync(42));
             }
 
             using (var db = database.CreateContext())
@@ -38,7 +46,7 @@ namespace CinemaTickets.Tests
             using var database = new TestDatabase();
             using var db = database.CreateContext();
 
-            Assert.False(await new ProducersService(db).DeleteAsync(999));
+            Assert.False(await CreateService(db).DeleteAsync(999));
         }
 
         [Fact]
@@ -48,13 +56,13 @@ namespace CinemaTickets.Tests
             var producer = TestData.Producer("Old name");
             using (var db = database.CreateContext())
             {
-                await new ProducersService(db).AddAsync(producer);
+                await CreateService(db).AddAsync(producer);
             }
 
             producer.FullName = "New name";
             using (var db = database.CreateContext())
             {
-                await new ProducersService(db).UpdateAsync(producer);
+                await CreateService(db).UpdateAsync(producer);
             }
 
             using (var db = database.CreateContext())

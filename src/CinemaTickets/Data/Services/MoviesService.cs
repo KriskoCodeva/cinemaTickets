@@ -31,7 +31,7 @@ namespace cinemaTickets.Data.Services
             return await _db.Movies
                 .Include(m => m.Cinema)
                 .Include(m => m.Producer)
-                .Include(m => m.Actors_Movies)
+                .Include(m => m.ActorsMovies)
                 .ThenInclude(am => am.Actor)
                 .FirstOrDefaultAsync(m => m.Id == id, cancellationToken);
         }

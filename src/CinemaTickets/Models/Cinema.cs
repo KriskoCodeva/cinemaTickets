@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace cinemaTickets.Models
 {
-    public class Cinema
+    public class Cinema : IEntity
     {
         [Key]
         public int Id { get; set; }

@@ -29,7 +29,7 @@ namespace CinemaTickets.Tests
         {
             using var database = new TestDatabase();
             var movie = TestData.Movie("Life", "A space station story");
-            movie.Actors_Movies.Add(new Actor_Movie { Actor = TestData.Actor("Anna") });
+            movie.ActorsMovies.Add(new ActorMovie { Actor = TestData.Actor("Anna") });
             using (var db = database.CreateContext())
             {
                 db.Movies.Add(movie);
@@ -42,7 +42,7 @@ namespace CinemaTickets.Tests
             Assert.NotNull(result);
             Assert.Equal("Test Cinema", result.Cinema?.Name);
             Assert.Equal("Test Producer", result.Producer?.FullName);
-            Assert.Equal("Anna", Assert.Single(result.Actors_Movies).Actor.FullName);
+            Assert.Equal("Anna", Assert.Single(result.ActorsMovies).Actor.FullName);
         }
     }
 }

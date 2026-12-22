@@ -23,7 +23,7 @@
 
                 <p><b>Actors:</b></p>
                 <ul>
-                    @foreach (var item in Model.Actors_Movies)
+                    @foreach (var item in Model.ActorsMovies)
                     {
                         <li><a asp-controller="Actors" asp-action="Details" asp-route-id="@item.ActorId">@item.Actor.FullName</a></li>
                     }

@@ -6,9 +6,9 @@ namespace cinemaTickets.Controllers
 {
     public class ProducersController : Controller
     {
-        private readonly IProducersService _service;
+        private readonly IEntityService<Producer> _service;
 
-        public ProducersController(IProducersService service)
+        public ProducersController(IEntityService<Producer> service)
         {
             _service = service;
         }

@@ -10,7 +10,7 @@ namespace cinemaTickets.Data
 
         public DbSet<Actor> Actors => Set<Actor>();
         public DbSet<Movie> Movies => Set<Movie>();
-        public DbSet<Actor_Movie> Actors_Movies => Set<Actor_Movie>();
+        public DbSet<ActorMovie> ActorsMovies => Set<ActorMovie>();
         public DbSet<Cinema> Cinemas => Set<Cinema>();
         public DbSet<Producer> Producers => Set<Producer>();
 
@@ -18,9 +18,11 @@ namespace cinemaTickets.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            modelBuilder.Entity<Actor_Movie>().HasKey(am => new { am.ActorId, am.MovieId });
-            modelBuilder.Entity<Actor_Movie>().HasOne(am => am.Movie).WithMany(m => m.Actors_Movies).HasForeignKey(am => am.MovieId);
-            modelBuilder.Entity<Actor_Movie>().HasOne(am => am.Actor).WithMany(a => a.Actors_Movies).HasForeignKey(am => am.ActorId);
+            // The table keeps its old name, so the existing migration stays valid.
+            modelBuilder.Entity<ActorMovie>().ToTable("Actors_Movies");
+            modelBuilder.Entity<ActorMovie>().HasKey(am => new { am.ActorId, am.MovieId });
+            modelBuilder.Entity<ActorMovie>().HasOne(am => am.Movie).WithMany(m => m.ActorsMovies).HasForeignKey(am => am.MovieId);
+            modelBuilder.Entity<ActorMovie>().HasOne(am => am.Actor).WithMany(a => a.ActorsMovies).HasForeignKey(am => am.ActorId);
         }
     }
 }
